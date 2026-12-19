@@ -9,18 +9,17 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestLiteralString;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
 
-import java.util.Arrays;
-import java.util.Locale;
 import java.util.UUID;
 
 /**
  * {@code /playerstatuses} and {@code /afk} on a Fabric, Forge or NeoForge server (Minecraft 26.4+).
- * Uses {@link StringArgument} because MC 26.4+ requires {@code SerializableArgument} types in
- * {@link Commands#argument}.
+ * Uses {@link StringArgument} and {@link SuggestLiteralString} because MC 26.4+ requires
+ * serializable argument and suggestion types in command trees.
  */
 public final class StatusCommand {
 
@@ -31,15 +30,7 @@ public final class StatusCommand {
         dispatcher.register(Commands.literal(StatusCommands.NAME)
                 .executes(ctx -> run(ctx, ""))
                 .then(Commands.argument("args", StringArgument.greedyString())
-                        .suggests((ctx, builder) -> {
-                            String remaining = builder.getRemaining().toLowerCase(Locale.ROOT);
-                            for (String candidate : Arrays.asList("status", "reload", "help")) {
-                                if (candidate.startsWith(remaining)) {
-                                    builder.suggest(candidate);
-                                }
-                            }
-                            return builder.buildFuture();
-                        })
+                        .suggests(SuggestLiteralString.suggestLiteral("status", "reload", "help"))
                         .executes(ctx -> run(ctx, StringArgument.getString(ctx, "args")))));
         // Not registered when it is off, so a /afk of another mod or plugin stays usable
         if (ServerSide.core().settings().get(ServerSettings.AFK_COMMAND)) {
