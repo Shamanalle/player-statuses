@@ -30,7 +30,7 @@ Why: stores search the project name and summary first, so the exact terms player
 
 **First paragraph of the description** (if creating a project before pasting the full HTML):
 
-> See what other players are up to. A crisp dark-slate badge above a player's head shows when they are typing, have their inventory or a chest open, are AFK (with a timer) or have tabbed out, and the same shows in the Tab player list. The text you type is never sent, and every category of status has its own privacy switch in the in-game settings screen. A lightweight alternative to What Are They Up To (WATUT) for 1.16.5 – 26.3 on Fabric, Quilt, Forge and NeoForge, plus a Paper / Purpur / Folia plugin that also shows statuses to vanilla clients.
+> See what other players are up to. A crisp dark-slate badge above a player's head shows when they are typing, have their inventory or a chest open, are AFK (with a timer) or have tabbed out, and the same shows in the Tab player list. The text you type is never sent, and every category of status has its own privacy switch in the in-game settings screen. A lightweight alternative to What Are They Up To (WATUT) for 1.16.5 – 26.4.1 on Fabric, Quilt, Forge and NeoForge, plus a Paper / Purpur / Folia plugin that also shows statuses to vanilla clients.
 
 ### Categories
 

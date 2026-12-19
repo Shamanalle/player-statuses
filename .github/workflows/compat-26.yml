@@ -11,8 +11,10 @@ on:
   pull_request:
     paths:
       - 'versions/fabric/26/**'
+      - 'versions/fabric/26.4/**'
       - 'shared/fabric/**'
       - 'shared/mc-26/**'
+      - 'shared/mc-26.4/**'
       - 'shared/mc-all/**'
       - 'shared/mc-1.21.11-up/**'
       - 'common/src/main/**'
@@ -46,7 +48,12 @@ jobs:
               continue
             fi
             echo "Minecraft ${mc}: Fabric API ${api}"
-            entries+=("$(jq -cn --arg mc "${mc}" --arg api "${api}" '{mc: $mc, api: $api}')")
+            if [[ "${mc}" == 26.4* ]]; then
+              module=fabric-26.4; dir=versions/fabric/26.4; key=mc264; target=mc26.4
+            else
+              module=fabric-26; dir=versions/fabric/26; key=mc26; target=mc26.x
+            fi
+            entries+=("$(jq -cn --arg mc "${mc}" --arg api "${api}" --arg module "${module}" --arg dir "${dir}" --arg key "${key}" --arg target "${target}" '{mc: $mc, api: $api, module: $module, dir: $dir, key: $key, target: $target}')")
           done
           if [ "${#entries[@]}" -eq 0 ]; then
             echo "::error::No 26.x release with a Fabric API found"
@@ -83,16 +90,16 @@ jobs:
 
       - name: Build the jar for the reference version
         run: |
-          ./gradlew :fabric-26:assemble :fabric-26:writeCompileClasspath --no-daemon
+          ./gradlew :${{ matrix.module }}:assemble :${{ matrix.module }}:writeCompileClasspath --no-daemon
           version=$(grep '^mod_version=' gradle.properties | cut -d= -f2)
-          cp "versions/fabric/26/build/libs/player-statuses-fabric-${version}+mc26.x.jar" "${RUNNER_TEMP}/mod.jar"
-          cp versions/fabric/26/build/compile-classpath.txt "${RUNNER_TEMP}/reference-classpath.txt"
+          cp "${{ matrix.dir }}/build/libs/player-statuses-fabric-${version}+${{ matrix.target }}.jar" "${RUNNER_TEMP}/mod.jar"
+          cp "${{ matrix.dir }}/build/compile-classpath.txt" "${RUNNER_TEMP}/reference-classpath.txt"
 
       - name: Classpath of Minecraft ${{ matrix.mc }}
         run: |
-          ./gradlew :fabric-26:writeCompileClasspath --no-daemon \
-            -Pmc26_minecraft=${{ matrix.mc }} -Pmc26_fabric_api=${{ matrix.api }}
-          cp versions/fabric/26/build/compile-classpath.txt "${RUNNER_TEMP}/target-classpath.txt"
+          ./gradlew :${{ matrix.module }}:writeCompileClasspath --no-daemon \
+            -P${{ matrix.key }}_minecraft=${{ matrix.mc }} -P${{ matrix.key }}_fabric_api=${{ matrix.api }}
+          cp "${{ matrix.dir }}/build/compile-classpath.txt" "${RUNNER_TEMP}/target-classpath.txt"
 
       # For information only: what ships is the jar built for the reference version, and the two
       # checks after this one decide whether it runs here. Compiling against older Fabric API
@@ -102,8 +109,8 @@ jobs:
         id: compile
         continue-on-error: true
         run: |
-          ./gradlew :fabric-26:compileJava --no-daemon \
-            -Pmc26_minecraft=${{ matrix.mc }} -Pmc26_fabric_api=${{ matrix.api }}
+          ./gradlew :${{ matrix.module }}:compileJava --no-daemon \
+            -P${{ matrix.key }}_minecraft=${{ matrix.mc }} -P${{ matrix.key }}_fabric_api=${{ matrix.api }}
 
       - name: Check the reference jar links against Minecraft ${{ matrix.mc }}
         id: link

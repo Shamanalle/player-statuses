@@ -12,7 +12,6 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.PlayerInfo;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Player;
@@ -113,9 +112,7 @@ public final class ClientSide {
                 ClientAccess.showOverlayMessage(mc, HoloCapture.pingBannerComponent(mc, ev));
                 if (Boolean.TRUE.equals(settings.get(ClientSettings.HOLO_SOUND)) && mc.getSoundManager() != null) {
                     float pitch = ev.action() == HoloState.Action.KNOCK_AFK ? 1.15f : 1.45f;
-                    mc.getSoundManager().play(
-                        SimpleSoundInstance.forUI(SoundEvents.EXPERIENCE_ORB_PICKUP, pitch, 0.35f)
-                    );
+                    ClientAccess.playUiSound(mc, SoundEvents.EXPERIENCE_ORB_PICKUP, pitch, 0.35f);
                 }
             }
         }
@@ -303,9 +300,7 @@ public final class ClientSide {
                             : StatusText.holoPingSent(targetName)
             );
             if (Boolean.TRUE.equals(client.settings().get(ClientSettings.HOLO_SOUND)) && mc.getSoundManager() != null) {
-                mc.getSoundManager().play(
-                        SimpleSoundInstance.forUI(SoundEvents.EXPERIENCE_ORB_PICKUP, 1.65f, 0.18f)
-                );
+                ClientAccess.playUiSound(mc, SoundEvents.EXPERIENCE_ORB_PICKUP, 1.65f, 0.18f);
             }
         }
     }
@@ -332,8 +327,10 @@ public final class ClientSide {
             lastChatText = chat;
             client.idle().input(now);
         }
-        double mx = mc.mouseHandler.xpos();
-        double my = mc.mouseHandler.ypos();
+        int screenW = screen != null ? screen.width : 1;
+        int screenH = screen != null ? screen.height : 1;
+        double mx = ClientAccess.mouseGuiX(mc, screenW);
+        double my = ClientAccess.mouseGuiY(mc, screenH);
         if (screen != null && (!Double.isNaN(lastMouseX) && (Math.abs(mx - lastMouseX) > 0.5 || Math.abs(my - lastMouseY) > 0.5))) {
             client.idle().input(now);
         }

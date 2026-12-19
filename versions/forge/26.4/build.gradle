@@ -1,0 +1,10 @@
+plugins {
+    id 'net.minecraftforge.gradle' version '[7.0.17,8)'
+    id 'java'
+}
+
+// Forge, Minecraft 26.4 - 26.4.1 (see gradle/forge-band.gradle)
+ext.forgeTarget = 'mc26.4'
+ext.forgeVersion = 'forge264_version'
+ext.forgeShared = ['shared/forge-bus7', 'shared/mc-26.4', 'shared/mc-26', 'shared/mc-1.21.11-up', 'shared/mc-all']
+apply from: "${rootDir}/gradle/forge-band.gradle"

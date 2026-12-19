@@ -9,12 +9,12 @@ import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.Arrays;
+import java.util.Locale;
 import java.util.UUID;
 
 /**
@@ -30,7 +30,15 @@ public final class StatusCommand {
         dispatcher.register(Commands.literal(StatusCommands.NAME)
                 .executes(ctx -> run(ctx, ""))
                 .then(Commands.argument("args", StringArgumentType.greedyString())
-                        .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(Arrays.asList("status", "reload", "help"), builder))
+                        .suggests((ctx, builder) -> {
+                            String remaining = builder.getRemaining().toLowerCase(Locale.ROOT);
+                            for (String candidate : Arrays.asList("status", "reload", "help")) {
+                                if (candidate.startsWith(remaining)) {
+                                    builder.suggest(candidate);
+                                }
+                            }
+                            return builder.buildFuture();
+                        })
                         .executes(ctx -> run(ctx, StringArgumentType.getString(ctx, "args")))));
         // Not registered when it is off, so a /afk of another mod or plugin stays usable
         if (ServerSide.core().settings().get(ServerSettings.AFK_COMMAND)) {

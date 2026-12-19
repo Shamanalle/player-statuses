@@ -210,4 +210,33 @@ public final class ClientAccess {
         Method m = findMethod(Camera.class, "position");
         return m != null ? m : findMethod(Camera.class, "getPosition");
     }
+
+    public static double mouseGuiX(Minecraft mc, int screenWidth) {
+        if (mc == null || mc.mouseHandler == null || mc.getWindow() == null) {
+            return 0.0;
+        }
+        return mc.mouseHandler.xpos() * (double) Math.max(1, screenWidth)
+            / Math.max(1, mc.getWindow().getScreenWidth());
+    }
+
+    public static double mouseGuiY(Minecraft mc, int screenHeight) {
+        if (mc == null || mc.mouseHandler == null || mc.getWindow() == null) {
+            return 0.0;
+        }
+        return mc.mouseHandler.ypos() * (double) Math.max(1, screenHeight)
+            / Math.max(1, mc.getWindow().getScreenHeight());
+    }
+
+    public static boolean isMouseButtonDown(Minecraft mc) {
+        return mc != null && mc.mouseHandler != null
+            && (mc.mouseHandler.isLeftPressed() || mc.mouseHandler.isRightPressed());
+    }
+
+    public static void playUiSound(Minecraft mc, net.minecraft.sounds.SoundEvent sound, float pitch, float volume) {
+        if (mc != null && mc.getSoundManager() != null && sound != null) {
+            mc.getSoundManager().play(
+                net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(sound, pitch, volume)
+            );
+        }
+    }
 }

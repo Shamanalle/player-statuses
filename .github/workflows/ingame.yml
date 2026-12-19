@@ -67,6 +67,8 @@ jobs:
           - { loader: fabric, mc: '1.21.11', jar: 'player-statuses-fabric-*+mc1.16.5-26.x.jar', java: '21' }
           - { loader: fabric, mc: '26.1', jar: 'player-statuses-fabric-*+mc1.16.5-26.x.jar', java: '25' }
           - { loader: fabric, mc: '26.3', jar: 'player-statuses-fabric-*+mc1.16.5-26.x.jar', java: '25' }
+          - { loader: fabric, mc: '26.4', jar: 'player-statuses-fabric-*+mc1.16.5-26.x.jar', java: '25' }
+          - { loader: fabric, mc: '26.4.1', jar: 'player-statuses-fabric-*+mc1.16.5-26.x.jar', java: '25' }
           # One jar for every Forge and NeoForge version, the same way; the oldest loader of a band too
           - { loader: forge, mc: '1.16.5', jar: 'player-statuses-forge-neoforge-*+mc1.16.5-26.x.jar', java: '8', version: 'forge116_version' }
           - { loader: forge, mc: '1.20', jar: 'player-statuses-forge-neoforge-*+mc1.16.5-26.x.jar', java: '17', version: 'forge120_version_oldest', label: 'oldest' }
@@ -77,6 +79,8 @@ jobs:
           - { loader: forge, mc: '1.21.11', jar: 'player-statuses-forge-neoforge-*+mc1.16.5-26.x.jar', java: '21', version: 'forge12111_version' }
           - { loader: forge, mc: '26.1', jar: 'player-statuses-forge-neoforge-*+mc1.16.5-26.x.jar', java: '25', version: 'forge26_version_oldest', label: 'oldest' }
           - { loader: forge, mc: '26.3', jar: 'player-statuses-forge-neoforge-*+mc1.16.5-26.x.jar', java: '25', version: 'forge26_version' }
+          - { loader: forge, mc: '26.4', jar: 'player-statuses-forge-neoforge-*+mc1.16.5-26.x.jar', java: '25', version: 'forge264_version_oldest', label: 'oldest' }
+          - { loader: forge, mc: '26.4.1', jar: 'player-statuses-forge-neoforge-*+mc1.16.5-26.x.jar', java: '25', version: 'forge264_version' }
           # NeoForge for 1.20.1 is a fork of Forge and loads the Forge build
           - { loader: neoforge, mc: '1.20.1', jar: 'player-statuses-forge-neoforge-*+mc1.16.5-26.x.jar', java: '17', version: 'nf1201_forge' }
           - { loader: neoforge, mc: '1.20.4', jar: 'player-statuses-forge-neoforge-*+mc1.16.5-26.x.jar', java: '17', version: 'nf1204_neoforge' }
@@ -87,6 +91,8 @@ jobs:
           - { loader: neoforge, mc: '1.21.11', jar: 'player-statuses-forge-neoforge-*+mc1.16.5-26.x.jar', java: '21', version: 'nf12111_neoforge' }
           - { loader: neoforge, mc: '26.1.2', jar: 'player-statuses-forge-neoforge-*+mc1.16.5-26.x.jar', java: '25', version: 'nf26_neoforge_oldest', label: 'oldest' }
           - { loader: neoforge, mc: '26.3', jar: 'player-statuses-forge-neoforge-*+mc1.16.5-26.x.jar', java: '25', version: 'nf26_neoforge' }
+          - { loader: neoforge, mc: '26.4', jar: 'player-statuses-forge-neoforge-*+mc1.16.5-26.x.jar', java: '25', version: 'nf264_neoforge_oldest', label: 'oldest' }
+          - { loader: neoforge, mc: '26.4.1', jar: 'player-statuses-forge-neoforge-*+mc1.16.5-26.x.jar', java: '25', version: 'nf264_neoforge' }
           # The plugin: Java 8 bytecode and the 1.16.5 API, so the oldest server runs it on Java 8
           - { loader: paper, mc: '1.16.5', jar: 'player-statuses-bukkit-*.jar', java: '8' }
           - { loader: paper, mc: '1.20.1', jar: 'player-statuses-bukkit-*.jar', java: '17' }
@@ -134,6 +140,7 @@ jobs:
         include:
           - { module: fabric-1.21.11, dir: versions/fabric/1.21.11, mc: '1.21.11' }
           - { module: fabric-26, dir: versions/fabric/26, mc: '26.3' }
+          - { module: fabric-26.4, dir: versions/fabric/26.4, mc: '26.4.1' }
     steps:
       - name: Checkout
         uses: actions/checkout@v4

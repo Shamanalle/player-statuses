@@ -11,7 +11,7 @@ See what other players are up to: a crisp badge above their heads shows when the
 [![CurseForge](https://img.shields.io/badge/CurseForge-mod-F16436?logo=curseforge&logoColor=white)](https://www.curseforge.com/minecraft/mc-mods/player-statuses-typing-afk-inventory-voice-chat)
 [![CurseForge Plugin](https://img.shields.io/badge/CurseForge-Paper%20plugin-F16436?logo=curseforge&logoColor=white)](https://www.curseforge.com/minecraft/bukkit-plugins/player-statuses-typing-afk-inventory-voice-chat)
 [![Release](https://img.shields.io/github/v/release/Shamanalle/player-statuses?logo=github&color=brightgreen&include_prereleases)](https://github.com/Shamanalle/player-statuses/releases)
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.16.5%20%E2%80%93%2026.3-blue.svg)](#versions-and-files)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.16.5%20%E2%80%93%2026.4.1-blue.svg)](#versions-and-files)
 [![Loaders](https://img.shields.io/badge/loaders-Fabric%20%C2%B7%20Quilt%20%C2%B7%20Forge%20%C2%B7%20NeoForge%20%C2%B7%20Paper-7c8cff.svg)](#versions-and-files)
 [![In-game tests](https://github.com/Shamanalle/player-statuses/actions/workflows/ingame.yml/badge.svg)](https://github.com/Shamanalle/player-statuses/actions/workflows/ingame.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -72,7 +72,7 @@ When another player comes within `holo_distance` blocks (default `8`), their sta
 | mod | Paper / Purpur / Folia / Spigot with the plugin | everything |
 | mod | without the mod or plugin | nothing is sent and nothing is shown; the mod stays completely silent |
 | no mod | mod or plugin | players without the mod see nothing new unless vanilla display is enabled, while players with the mod see their AFK time and open containers detected by the server |
-| no mod | mod or plugin, with vanilla display on | statuses are shown to vanilla clients too: a text line above the head on 1.19.4+ (`TextDisplay`) and next to names in the Tab player list on 1.16.5 – 26.3 |
+| no mod | mod or plugin, with vanilla display on | statuses are shown to vanilla clients too: a text line above the head on 1.19.4+ (`TextDisplay`) and next to names in the Tab player list on 1.16.5 – 26.4.1 |
 
 ## Versions and files
 
@@ -80,9 +80,9 @@ One universal file covers every Minecraft version of its loader and selects the 
 
 | File | For | Minecraft | Java |
 |---|---|---|---|
-| `player-statuses-fabric-<version>+mc1.16.5-26.x.jar` | Fabric, Quilt (needs [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api)) | 1.16.5 – 1.21.11, 26.1 – 26.3 | 8+ (26.x: 25) |
-| `player-statuses-forge-neoforge-<version>+mc1.16.5-26.x.jar` | Forge, NeoForge | Forge 1.16.5, 1.17.1 – 1.21.11, 26.1 – 26.3; NeoForge 1.20.1 – 1.21.11, 26.1 – 26.3 | 8+ (26.x: 25) |
-| `player-statuses-bukkit-<version>.jar` | Paper, Purpur, Folia, Spigot, Bukkit | 1.16.5 – 26.3 | 8+ |
+| `player-statuses-fabric-<version>+mc1.16.5-26.x.jar` | Fabric, Quilt (needs [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api)) | 1.16.5 – 1.21.11, 26.1 – 26.4.1 | 8+ (26.x: 25) |
+| `player-statuses-forge-neoforge-<version>+mc1.16.5-26.x.jar` | Forge, NeoForge | Forge 1.16.5, 1.17.1 – 1.21.11, 26.1 – 26.4.1; NeoForge 1.20.1 – 1.21.11, 26.1 – 26.4.1 | 8+ (26.x: 25) |
+| `player-statuses-bukkit-<version>.jar` | Paper, Purpur, Folia, Spigot, Bukkit | 1.16.5 – 26.4.1 | 8+ |
 
 Put the mod into `.minecraft/mods/` (and into the server's `mods/` for a modded server); put the plugin into `plugins/` on Paper, Purpur, Folia or Spigot.
 
@@ -131,14 +131,14 @@ Open the client settings screen from **Mod Menu** (Fabric / Quilt), **Mods → C
 | `detect_players_without_mod` | `true` | detect AFK time and open containers on the server for players without the mod |
 | `afk_minutes` | `5` | minutes without movement or interaction before a player without the mod counts as AFK (1 – 120) |
 | `vanilla_overhead` | `true` | show statuses above heads to vanilla clients on 1.19.4+ (`TextDisplay`) |
-| `vanilla_tab_list` | `true` | show statuses in the Tab player list to vanilla clients (`1.16.5 – 26.3`) |
+| `vanilla_tab_list` | `true` | show statuses in the Tab player list to vanilla clients (`1.16.5 – 26.4.1`) |
 | `language` | `en_us` | language used for console replies and as fallback when a client's locale is unknown |
 
 Invalid values are logged with a warning and fall back to defaults without overwriting your file. Unknown custom keys are preserved.
 
 ## Compatibility
 
-- **A lightweight, privacy-preserving alternative to What Are They Up To (WATUT).** Combines clean overhead badges with close-range interactive 3D procedural holograms instead of streaming or rendering screenshots of players' screens — zero framebuffer packets, zero flicker, negligible network and FPS cost, full support for **1.16.5 – 26.3**, and native **Paper / Purpur / Folia** plugin support.
+- **A lightweight, privacy-preserving alternative to What Are They Up To (WATUT).** Combines clean overhead badges with close-range interactive 3D procedural holograms instead of streaming or rendering screenshots of players' screens — zero framebuffer packets, zero flicker, negligible network and FPS cost, full support for **1.16.5 – 26.4.1**, and native **Paper / Purpur / Folia** plugin support.
 - Overhead badges render alongside name tags, keeping compatibility with shaders (Iris, Oculus) and name-tag or player-model mods (Nametag Tweaks, Figura, Customizable Player Models).
 - Simple Voice Chat integration is automatic and completely optional.
 

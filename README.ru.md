@@ -11,7 +11,7 @@
 [![CurseForge](https://img.shields.io/badge/CurseForge-мод-F16436?logo=curseforge&logoColor=white)](https://www.curseforge.com/minecraft/mc-mods/player-statuses-typing-afk-inventory-voice-chat)
 [![CurseForge Plugin](https://img.shields.io/badge/CurseForge-плагин%20Paper-F16436?logo=curseforge&logoColor=white)](https://www.curseforge.com/minecraft/bukkit-plugins/player-statuses-typing-afk-inventory-voice-chat)
 [![Release](https://img.shields.io/github/v/release/Shamanalle/player-statuses?logo=github&color=brightgreen&include_prereleases)](https://github.com/Shamanalle/player-statuses/releases)
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.16.5%20%E2%80%93%2026.3-blue.svg)](#версии-и-файлы)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.16.5%20%E2%80%93%2026.4.1-blue.svg)](#версии-и-файлы)
 [![Loaders](https://img.shields.io/badge/loaders-Fabric%20%C2%B7%20Quilt%20%C2%B7%20Forge%20%C2%B7%20NeoForge%20%C2%B7%20Paper-7c8cff.svg)](#версии-и-файлы)
 [![In-game tests](https://github.com/Shamanalle/player-statuses/actions/workflows/ingame.yml/badge.svg)](https://github.com/Shamanalle/player-statuses/actions/workflows/ingame.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -72,7 +72,7 @@
 | мод | Paper / Purpur / Folia / Spigot с плагином | работает всё |
 | мод | без мода и плагина | ничего не отправляется и не рисуется; мод полностью молчит |
 | без мода | мод или плагин | игроки с модом видят время АФК и открытые контейнеры игроков без мода (их определяет сам сервер) |
-| без мода | мод или плагин с включённым показом для ванили | статусы видны и ванильным клиентам: строкой текста над головой на 1.19.4+ (`TextDisplay`) и рядом с ником в списке Tab на 1.16.5 – 26.3 |
+| без мода | мод или плагин с включённым показом для ванили | статусы видны и ванильным клиентам: строкой текста над головой на 1.19.4+ (`TextDisplay`) и рядом с ником в списке Tab на 1.16.5 – 26.4.1 |
 
 ## Версии и файлы
 
@@ -80,9 +80,9 @@
 
 | Файл | Для чего | Minecraft | Java |
 |---|---|---|---|
-| `player-statuses-fabric-<версия>+mc1.16.5-26.x.jar` | Fabric, Quilt (нужен [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api)) | 1.16.5 – 1.21.11, 26.1 – 26.3 | 8+ (26.x: 25) |
-| `player-statuses-forge-neoforge-<версия>+mc1.16.5-26.x.jar` | Forge, NeoForge | Forge 1.16.5, 1.17.1 – 1.21.11, 26.1 – 26.3; NeoForge 1.20.1 – 1.21.11, 26.1 – 26.3 | 8+ (26.x: 25) |
-| `player-statuses-bukkit-<версия>.jar` | Paper, Purpur, Folia, Spigot, Bukkit | 1.16.5 – 26.3 | 8+ |
+| `player-statuses-fabric-<версия>+mc1.16.5-26.x.jar` | Fabric, Quilt (нужен [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api)) | 1.16.5 – 1.21.11, 26.1 – 26.4.1 | 8+ (26.x: 25) |
+| `player-statuses-forge-neoforge-<версия>+mc1.16.5-26.x.jar` | Forge, NeoForge | Forge 1.16.5, 1.17.1 – 1.21.11, 26.1 – 26.4.1; NeoForge 1.20.1 – 1.21.11, 26.1 – 26.4.1 | 8+ (26.x: 25) |
+| `player-statuses-bukkit-<версия>.jar` | Paper, Purpur, Folia, Spigot, Bukkit | 1.16.5 – 26.4.1 | 8+ |
 
 Мод помещается в `.minecraft/mods/` (и в `mods/` модифицированного сервера), плагин — в `plugins/` сервера Paper, Purpur, Folia или Spigot.
 
@@ -131,14 +131,14 @@
 | `detect_players_without_mod` | `true` | определять на сервере АФК и открытые контейнеры у игроков без мода |
 | `afk_minutes` | `5` | через сколько минут без движения и действий игрок без мода считается АФК (1 – 120) |
 | `vanilla_overhead` | `true` | показывать статусы над головой ванильным клиентам на 1.19.4+ (`TextDisplay`) |
-| `vanilla_tab_list` | `true` | показывать статусы в списке игроков (Tab) ванильным клиентам (`1.16.5 – 26.3`) |
+| `vanilla_tab_list` | `true` | показывать статусы в списке игроков (Tab) ванильным клиентам (`1.16.5 – 26.4.1`) |
 | `language` | `en_us` | язык ответов в консоли и запасной язык, если локаль клиента неизвестна |
 
 Некорректные значения отмечаются предупреждением в логе и заменяются значением по умолчанию без перезаписи вашего текста в файле. Пользовательские ключи сохраняются.
 
 ## Совместимость
 
-- **Лёгкая и приватная альтернатива What Are They Up To (WATUT).** Объединяет компактные значки над головой с интерактивными процедурными 3D-голограммами вблизи без пересылки скриншотов чужого экрана: нет тяжёлых пакетов, мерцания и просадок FPS, поддерживаются **1.16.5 – 26.3** и серверы **Paper / Purpur / Folia**.
+- **Лёгкая и приватная альтернатива What Are They Up To (WATUT).** Объединяет компактные значки над головой с интерактивными процедурными 3D-голограммами вблизи без пересылки скриншотов чужого экрана: нет тяжёлых пакетов, мерцания и просадок FPS, поддерживаются **1.16.5 – 26.4.1** и серверы **Paper / Purpur / Folia**.
 - Значки рисуются в одном проходе с никами, поэтому корректно работают с шейдерами (Iris, Oculus) и модами на ники и модели игроков (Nametag Tweaks, Figura, Customizable Player Models).
 - Интеграция с Simple Voice Chat подхватывается автоматически и не требует его установки.
 

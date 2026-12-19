@@ -67,9 +67,7 @@ public final class HoloCapture {
             return HoloState.Projection.EMPTY;
         }
         Screen screen = ClientAccess.screen(mc);
-        boolean mouseDown = screen != null
-            && mc.mouseHandler != null
-            && (mc.mouseHandler.isLeftPressed() || mc.mouseHandler.isRightPressed());
+        boolean mouseDown = screen != null && ClientAccess.isMouseButtonDown(mc);
         if (mouseDown && !lastMouseDown) {
             localPulseSeq = (localPulseSeq + 1) & 0xFFFF;
         }
@@ -125,10 +123,8 @@ public final class HoloCapture {
         float u = 0.5f;
         float v = 0.5f;
         if (screen != null && mc.mouseHandler != null && mc.getWindow() != null) {
-            double mx = mc.mouseHandler.xpos() * (double) Math.max(1, screen.width)
-                / Math.max(1, mc.getWindow().getScreenWidth());
-            double my = mc.mouseHandler.ypos() * (double) Math.max(1, screen.height)
-                / Math.max(1, mc.getWindow().getScreenHeight());
+            double mx = ClientAccess.mouseGuiX(mc, screen.width);
+            double my = ClientAccess.mouseGuiY(mc, screen.height);
             u = HoloState.clamp01((float) (mx / Math.max(1, screen.width)));
             v = HoloState.clamp01((float) (my / Math.max(1, screen.height)));
         }
@@ -202,10 +198,8 @@ public final class HoloCapture {
         if (mc.mouseHandler == null || mc.getWindow() == null) {
             return new float[]{0.5f, 0.5f};
         }
-        double mx = mc.mouseHandler.xpos() * (double) Math.max(1, screen.width)
-            / Math.max(1, mc.getWindow().getScreenWidth());
-        double my = mc.mouseHandler.ypos() * (double) Math.max(1, screen.height)
-            / Math.max(1, mc.getWindow().getScreenHeight());
+        double mx = ClientAccess.mouseGuiX(mc, screen.width);
+        double my = ClientAccess.mouseGuiY(mc, screen.height);
 
         double x0 = bounds[0];
         double y0 = bounds[1];

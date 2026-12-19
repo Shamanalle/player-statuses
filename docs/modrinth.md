@@ -4,7 +4,7 @@
 
 - **Privacy first:** chat, book and sign text — as well as raw inventory item IDs/NBT — are never streamed; every status category, 3D hologram sharing, anonymous slot silhouettes and incoming pings have independent privacy controls.
 - **Lightweight & Interactive 3D Holo-Projections:** compact overhead badges unfold at close range into double-sided procedural 3D chest holograms with live cursors, anonymous slot silhouettes, tactile GUI slot pings (with Shift+Use Ghost Item Hints) and an AFK `[ Call ]` button — with zero framebuffer streaming.
-- **Universal support:** an alternative to *What Are They Up To* (WATUT) for **1.16.5 – 26.3** on **Fabric, Quilt, Forge and NeoForge**, plus a plugin for **Paper, Purpur, Folia and Spigot** servers that also shows statuses to vanilla clients (`1.19.4+` overhead `TextDisplay` and `1.16.5 – 26.3` Tab list).
+- **Universal support:** an alternative to *What Are They Up To* (WATUT) for **1.16.5 – 26.4.1** on **Fabric, Quilt, Forge and NeoForge**, plus a plugin for **Paper, Purpur, Folia and Spigot** servers that also shows statuses to vanilla clients (`1.19.4+` overhead `TextDisplay` and `1.16.5 – 26.4.1` Tab list).
 
 ### What you see
 
@@ -23,9 +23,9 @@
 
 | File | For |
 |---|---|
-| Fabric / Quilt (needs Fabric API) | Minecraft 1.16.5 – 26.3 |
-| Forge / NeoForge | Forge 1.16.5, 1.17.1 – 26.3; NeoForge 1.20.1 – 26.3 |
-| Paper / Purpur / Folia / Spigot plugin | servers 1.16.5 – 26.3 |
+| Fabric / Quilt (needs Fabric API) | Minecraft 1.16.5 – 26.4.1 |
+| Forge / NeoForge | Forge 1.16.5, 1.17.1 – 26.4.1; NeoForge 1.20.1 – 26.4.1 |
+| Paper / Purpur / Folia / Spigot plugin | servers 1.16.5 – 26.4.1 |
 
 Install the mod on the client and the mod (or the plugin) on the server. Settings, commands and details: [README](https://github.com/Shamanalle/player-statuses#readme).
 
@@ -36,15 +36,15 @@ Install the mod on the client and the mod (or the plugin) on the server. Setting
 
 - **Приватность:** текст чата, команд, книг и табличек — как и реальные ID/NBT предметов — никогда не отправляется; для каждой категории статуса, трансляции 3D-голограмм, силуэтов слотов и входящих пингов есть отдельные переключатели.
 - **Лёгкость и интерактивные 3D-голопроекции:** вблизи значки над головой раскрываются в двусторонние процедурные 3D-голограммы перед грудью с живым курсором, анонимными силуэтами слотов, пингами прямо внутрь чужого меню (и призрачными подсказками по `Shift+ПКМ`) и кнопкой вызова при АФК — без передачи пикселей экрана.
-- **Широкая поддержка:** альтернатива *What Are They Up To* (WATUT) для **1.16.5 – 26.3** на **Fabric, Quilt, Forge и NeoForge**, а также плагин для **Paper, Purpur, Folia и Spigot**, который показывает статусы и ванильным клиентам (над головой на `1.19.4+` и в списке Tab на `1.16.5 – 26.3`).
+- **Широкая поддержка:** альтернатива *What Are They Up To* (WATUT) для **1.16.5 – 26.4.1** на **Fabric, Quilt, Forge и NeoForge**, а также плагин для **Paper, Purpur, Folia и Spigot**, который показывает статусы и ванильным клиентам (над головой на `1.19.4+` и в списке Tab на `1.16.5 – 26.4.1`).
 
 ### Какой файл выбрать?
 
 | Файл | Для чего |
 |---|---|
-| Fabric / Quilt (нужен Fabric API) | Minecraft 1.16.5 – 26.3 |
-| Forge / NeoForge | Forge 1.16.5, 1.17.1 – 26.3; NeoForge 1.20.1 – 26.3 |
-| Плагин Paper / Purpur / Folia / Spigot | серверы 1.16.5 – 26.3 |
+| Fabric / Quilt (нужен Fabric API) | Minecraft 1.16.5 – 26.4.1 |
+| Forge / NeoForge | Forge 1.16.5, 1.17.1 – 26.4.1; NeoForge 1.20.1 – 26.4.1 |
+| Плагин Paper / Purpur / Folia / Spigot | серверы 1.16.5 – 26.4.1 |
 
 Мод ставится на клиент, мод (или плагин) — на сервер. Настройки, команды и подробности: [README](https://github.com/Shamanalle/player-statuses/blob/main/README.ru.md).
 

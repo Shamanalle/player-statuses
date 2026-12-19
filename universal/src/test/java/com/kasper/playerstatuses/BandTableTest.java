@@ -42,4 +42,19 @@ class BandTableTest {
         assertTrue(BandTable.compare("1.21", "1.21-2.5.0") < 0);
         assertEquals(0, BandTable.compare("1.21.0+build.5", "1.21"));
     }
+
+    @Test
+    void mc26And264BandRanges() {
+        assertTrue(BandTable.matches("[26.1,26.4)", "26.1"));
+        assertTrue(BandTable.matches("[26.1,26.4)", "26.3"));
+        assertFalse(BandTable.matches("[26.1,26.4)", "26.4"));
+        assertFalse(BandTable.matches("[26.1,26.4)", "26.4-rc-1"));
+
+        assertTrue(BandTable.matches("[26.4,26.5)", "26.4-rc-1"));
+        assertTrue(BandTable.matches("[26.4,26.5)", "26.4"));
+        assertTrue(BandTable.matches("[26.4,26.5)", "26.4.1-rc-4"));
+        assertTrue(BandTable.matches("[26.4,26.5)", "26.4.1"));
+        assertFalse(BandTable.matches("[26.4,26.5)", "26.3"));
+        assertFalse(BandTable.matches("[26.4,26.5)", "26.5"));
+    }
 }
